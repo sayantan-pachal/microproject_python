@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Student Attendance{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="brand-text">Attendance<span class="brand-accent">Alert</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <a class="nav-item {% if page == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.42 15.17l-2.12-6.18a2 2 0 0 0-1.787-2.36L15 5V2a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v3c0 .55.23 1.055.59 1.41l-2.12 6.18a2 2 0 0 0 .16 2.83 2 2 0 0 0 2.003.33c.64 0 1.168-.37 1.49-.96l5.14-2.57A1 1 0 0 1 16 11h4a1 1 0 0 0 1-1v-1a1 1 0 0 1-.58-.83" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Dashboard
+      </a>
+      <a class="nav-item {% if page == 'mark' %}active{% endif %}" href="{{ url_for('mark') }}">
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Mark Attendance
+      </a>
+      <a class="nav-item {% if page == 'students' %}active{% endif %}" href="{{ url_for('students') }}">
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M23 21v-2a4 4 0 0 0-3-3.87" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 3.13a4 4 0 0 1 0 7.75" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Students
+      </a>
+      <a class="nav-item {% if page == 'manage' %}active{% endif %}" href="{{ url_for('manage') }}">
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="3" width="18" height="18" rx="2" ry="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        Manage
+      </a>
+      <a class="nav-item {% if page == 'analytics' %}active{% endif %}" href="{{ url_for('analytics') }}">
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="20" x2="12" y2="4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="6" y1="20" x2="6" y2="14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Analytics
+      </a>
+    </nav>
+    <div class="sidebar-footer" style="margin-top:auto;">
+      <div class="muted small" style="padding:0 14px 8px;">{{ server_url }}</div>
+    </div>
+  </aside>
+
+  <div class="wrap">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title">{% block page_title %}{% endblock %}</h1>
+        <div class="url-badge">{{ server_url }}</div>
+      </div>
+      <div class="topbar-right">
+        <span class="alert-pill" id="shortage-pill">Checking&hellip;</span>
+        <div class="export-dropdown" id="exportDropdown">
+          <button class="btn btn-outline" id="exportTrigger" aria-haspopup="true" aria-expanded="false">
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="7 10 12 15 17 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="12" y1="15" x2="12" y2="3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Export Report
+          </button>
+          <div class="dropdown-menu" id="exportMenu">
+            <a class="dropdown-item" href="/export/shortage?format=csv">CSV</a>
+            <a class="dropdown-item" href="/export/shortage?format=txt">TXT</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content page-enter">{% block content %}{% endblock %}</main>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<div id="backdrop" class="backdrop"></div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

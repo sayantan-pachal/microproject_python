@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Students · Student Attendance{% endblock %}
+{% block page_title %}Student Directory{% endblock %}
+{% block content %}
+<section class="card wide">
+  <div class="field" style="max-width:420px;">
+    <label class="field-label">Search students</label>
+    <input type="search" id="studentSearch" class="field-input"
+           placeholder="Roll number, name or section">
+  </div>
+  <p class="field-hint" style="margin-top:6px;">Filter live by roll number, name or section.</p>
+</section>
+
+<section class="card wide" style="margin-top:12px;">
+  <div class="table-wrap" id="studentsTableWrap">
+    <table class="data-table" id="studentsTable">
+      <thead>
+        <tr><th>Roll No</th><th>Name</th><th>Section</th><th>Overall %</th><th>Classes Needed</th><th></th></tr>
+      </thead>
+      <tbody id="studentsTableBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<div id="studentDrawer" class="drawer" hidden>
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <div class="drawer-panel" id="drawerPanel">
+    <button class="drawer-close" id="drawerClose">&times;</button>
+    <div class="drawer-head">
+      <h2 id="drawerName"></h2>
+      <div class="drawer-meta" id="drawerMeta"></div>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </div>
+</div>
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/students.js') }}"></script>
+{% endblock %}
+{% endblock %}

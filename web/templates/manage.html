@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}Manage · Student Attendance{% endblock %}
+{% block page_title %}Manage Lists{% endblock %}
+{% block content %}
+<section class="card wide">
+  <div class="tabs" role="tablist" aria-label="Manage tabs">
+    <button class="tab active" id="tabStudents" role="tab" aria-selected="true">Students</button>
+    <button class="tab" id="tabSubjects" role="tab" aria-selected="false">Subjects</button>
+  </div>
+  <div class="tabpanel" id="panelStudents">
+    <div class="list-controls">
+      <input type="search" id="manageStudentSearch" class="field-input" placeholder="Search students&hellip;" style="max-width:340px;">
+      <button class="btn btn-sm btn-outline" id="btnAddStudent">+ Add Student</button>
+    </div>
+    <div class="table-wrap" style="margin-top:10px;">
+      <table class="data-table" id="manageStudentsTable">
+        <thead><tr><th>Roll No</th><th>Name</th><th>Section</th><th>Email</th><th class="num">Actions</th></tr></thead>
+        <tbody id="manageStudentsBody"></tbody>
+      </table>
+    </div>
+    <p class="hint" id="manageStudentsHint" hidden>No students found.</p>
+  </div>
+
+  <div class="tabpanel hidden" id="panelSubjects">
+    <div class="list-controls">
+      <input type="search" id="manageSubjectSearch" class="field-input" placeholder="Search subjects&hellip;" style="max-width:340px;">
+      <button class="btn btn-sm btn-outline" id="btnAddSubject">+ Add Subject</button>
+    </div>
+    <div class="table-wrap" style="margin-top:10px;">
+      <table class="data-table" id="manageSubjectsTable">
+        <thead><tr><th>Code</th><th>Name</th><th>Faculty</th><th class="num">Actions</th></tr></thead>
+        <tbody id="manageSubjectsBody"></tbody>
+      </table>
+    </div>
+    <p class="hint" id="manageSubjectsHint" hidden>No subjects found.</p>
+  </div>
+</section>
+
+<!-- Student modal -->
+<div id="studentModal" class="modal" hidden aria-modal="true" role="dialog" aria-labelledby="studentModalTitle">
+  <div class="modal-backdrop" id="studentModalBackdrop"></div>
+  <div class="modal-panel">
+    <div class="modal-head">
+      <h3 id="studentModalTitle">Add Student</h3>
+      <button class="modal-close" id="studentModalClose">&times;</button>
+    </div>
+    <form id="studentForm" novalidate>
+      <input type="hidden" id="studentFormId">
+      <div class="modal-body">
+        <div class="field">
+          <label class="field-label">Roll No *</label>
+          <input type="text" id="stuRoll" class="field-input" placeholder="A01" maxlength="10">
+        </div>
+        <div class="field">
+          <label class="field-label">Name *</label>
+          <input type="text" id="stuName" class="field-input" placeholder="Aarav Desai">
+        </div>
+        <div class="field">
+          <label class="field-label">Section *</label>
+          <input type="text" id="stuSection" class="field-input" placeholder="A" maxlength="4">
+        </div>
+        <div class="field">
+          <label class="field-label">Email</label>
+          <input type="email" id="stuEmail" class="field-input" placeholder="aarav@example.com">
+        </div>
+        <p class="form-error" id="studentFormError" hidden></p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="studentCancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="studentSave">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Subject modal -->
+<div id="subjectModal" class="modal" hidden aria-modal="true" role="dialog" aria-labelledby="subjectModalTitle">
+  <div class="modal-backdrop" id="subjectModalBackdrop"></div>
+  <div class="modal-panel">
+    <div class="modal-head">
+      <h3 id="subjectModalTitle">Add Subject</h3>
+      <button class="modal-close" id="subjectModalClose">&times;</button>
+    </div>
+    <form id="subjectForm" novalidate>
+      <input type="hidden" id="subjectFormId">
+      <div class="modal-body">
+        <div class="field">
+          <label class="field-label">Code *</label>
+          <input type="text" id="subCode" class="field-input" placeholder="CS301" maxlength="10">
+        </div>
+        <div class="field">
+          <label class="field-label">Name *</label>
+          <input type="text" id="subName" class="field-input" placeholder="Data Structures">
+        </div>
+        <div class="field">
+          <label class="field-label">Faculty *</label>
+          <input type="text" id="subFaculty" class="field-input" placeholder="Dr. Anita Sharma">
+        </div>
+        <p class="form-error" id="subjectFormError" hidden></p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="subjectCancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="subjectSave">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Delete confirmation modal -->
+<div id="deleteModal" class="modal" hidden aria-modal="true" role="dialog" aria-labelledby="deleteModalTitle">
+  <div class="modal-backdrop" id="deleteModalBackdrop"></div>
+  <div class="modal-panel narrow">
+    <div class="modal-head">
+      <h3 id="deleteModalTitle">Confirm Delete</h3>
+      <button class="modal-close" id="deleteModalClose">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p id="deleteMessage"></p>
+      <p class="muted" id="deleteLinked"></p>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline" id="deleteCancel">Cancel</button>
+      <button type="button" class="btn btn-danger" id="deleteConfirm">Delete</button>
+    </div>
+  </div>
+</div>
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/manage.js') }}"></script>
+{% endblock %}
+{% endblock %}

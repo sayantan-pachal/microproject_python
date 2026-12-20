@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Mark Attendance · Student Attendance{% endblock %}
+{% block page_title %}Mark Attendance{% endblock %}
+{% block content %}
+<section class="card wide">
+  <form id="markForm" class="mark-form" novalidate>
+    <div class="form-grid">
+      <div class="field">
+        <label class="field-label">Date</label>
+        <input type="date" id="markDate" name="date" required class="field-input">
+      </div>
+      <div class="field">
+        <label class="field-label">Subject</label>
+        <div class="custom-dropdown" id="subjectDropdown" tabindex="0" role="combobox" aria-expanded="false" aria-haspopup="listbox">
+          <input type="hidden" name="subject" id="subjectValue">
+          <div class="dropdown-display" id="subjectDisplay" role="button">Select subject</div>
+          <ul class="dropdown-list" id="subjectList" role="listbox" hidden>
+            {% for sub in subjects %}
+            <li class="dropdown-option" role="option" data-value="{{ sub.code }}">{{ sub.code }} &middot; {{ sub.name }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        <p class="field-hint" id="subjectHint" hidden>Select a subject from the list.</p>
+      </div>
+      <div class="field">
+        <label class="field-label">Section</label>
+        <div class="custom-dropdown" id="sectionDropdown" tabindex="0" role="combobox" aria-expanded="false" aria-haspopup="listbox">
+          <input type="hidden" name="section" id="sectionValue">
+          <div class="dropdown-display" id="sectionDisplay" role="button">Select section</div>
+          <ul class="dropdown-list" id="sectionList" role="listbox" hidden>
+            {% for sec in sections %}
+            <li class="dropdown-option" role="option" data-value="{{ sec }}">Section {{ sec }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        <p class="field-hint" id="sectionHint" hidden>Select a section.</p>
+      </div>
+      <div class="field full">
+        <label class="field-label">Absentee Roll Numbers</label>
+        <input type="text" id="absenteeRolls" name="absentee_rolls" class="field-input"
+               placeholder="e.g. A03, A11, B06 &mdash; leave blank to mark all present">
+        <p class="field-hint">Comma or space separated roll numbers. Blank = everyone present.</p>
+      </div>
+    </div>
+
+    <div id="conflictBanner" class="banner warn" hidden>
+      <strong>Session already exists:</strong> <span id="conflictDetail"></span>
+      <button type="button" class="btn btn-sm btn-outline" id="confirmOverwrite">Overwrite this session</button>
+    </div>
+
+    <div id="previewWrap" class="card" hidden>
+      <div class="preview-head">
+        <strong id="previewTitle">Preview &mdash; <span id="previewMeta"></span></strong>
+        <span class="badge" id="previewCounts"></span>
+      </div>
+      <div id="previewChips" class="chip-grid"></div>
+    </div>
+
+    <div class="form-actions" style="margin-top:14px;">
+      <button type="submit" id="markSubmit" class="btn btn-primary">Save Attendance</button>
+      <button type="button" class="btn btn-outline" id="clearPreview">Clear</button>
+    </div>
+  </form>
+  <div id="markResult" class="result" hidden></div>
+</section>
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/mark.js') }}"></script>
+{% endblock %}
+{% endblock %}

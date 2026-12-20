@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · Student Attendance{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+{% set shortage_count = summary.shortage_count %}
+{% set band_class = 'ok' if shortage_count == 0 else 'bad' %}
+{% set band_label = 'All students at or above 75% attendance' if shortage_count == 0 else shortage_count ~ ' student(s) below 75% attendance' %}
+{% set band_value = shortage_count %}
+
+<div class="status-band {{ band_class }}">
+  <div class="band-text">{{ band_label }}</div>
+  <span class="badge">{{ band_value }}</span>
+</div>
+
+<section class="card">
+  <div class="section-head">
+    <h2>Shortage Preview</h2>
+    <a href="{{ url_for('analytics') }}" class="btn btn-sm">View all &rarr;</a>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr><th>Roll No</th><th>Name</th><th>Section</th><th>Overall %</th><th>Classes Needed</th></tr>
+      </thead>
+      <tbody>
+        {% for s in shortage %}
+        <tr>
+          <td><code>{{ s.student.roll_no }}</code></td>
+          <td>{{ s.student.name }}</td>
+          <td>{{ s.student.section }}</td>
+          <td class="{% if s.percentage is not none and s.percentage < 70 %}bad{% elif s.percentage is not none and s.percentage < 75 %}warn{% else %}ok{% endif %}">
+            {{ "%.2f"|format(s.percentage) if s.percentage is not none else "N/A" }}%
+          </td>
+          <td>{{ s.classes_needed }}</td>
+        </tr>
+        {% endfor %}
+        {% if not shortage %}
+        <tr><td colspan="5" class="empty">No students below the 75% threshold.</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <div class="section-head"><h2>Recent Sessions</h2></div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr><th>Date</th><th>Present</th><th>Total</th><th>Attendance %</th></tr>
+      </thead>
+      <tbody>
+        {% for d in recent %}
+        <tr>
+          <td>{{ d.date }}</td>
+          <td>{{ d.present }}</td>
+          <td>{{ d.total }}</td>
+          <td class="{% if d.percentage is not none and d.percentage < 75 %}bad{% else %}ok{% endif %}">
+            {{ "%.2f"|format(d.percentage) if d.percentage is not none else "N/A" }}%
+          </td>
+        </tr>
+        {% endfor %}
+        {% if not recent %}
+        <tr><td colspan="4" class="empty">No attendance sessions recorded yet.</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
