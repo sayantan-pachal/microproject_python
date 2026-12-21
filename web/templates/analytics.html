@@ -2,47 +2,64 @@
 {% block title %}Analytics · Student Attendance{% endblock %}
 {% block page_title %}Analytics{% endblock %}
 {% block content %}
-<section class="card wide charts-grid">
+<section class="analytics-toolbar">
+  <div class="analytics-toolbar-meta">
+    <h2>Attendance Overview</h2>
+    <p>Visual trends across students, daily sessions, and subjects (75% shortage threshold).</p>
+  </div>
+  <div class="analytics-toolbar-actions">
+    <button type="button" class="btn btn-outline" id="refreshCharts">
+      <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 4v3a10 10 0 0 1-3.36 6.85 1 1 0 0 0-1.5-.87L17.65 9.58A8 8 0 1 0 5 20h3a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Refresh Charts
+    </button>
+    <a href="/export/shortage?format=csv" class="btn btn-outline">Download CSV</a>
+    <a href="/export/shortage?format=txt" class="btn btn-outline">Download TXT</a>
+  </div>
+</section>
+
+<section class="charts-grid" aria-label="Attendance charts">
   <div class="chart-card">
     <figure>
-      <img id="imgStudents" src="/charts/students.png?t=0" alt="Students chart" class="chart-img">
+      <div class="chart-img-wrap">
+        <img id="imgStudents" src="/charts/students.png?t=0" alt="Overall attendance percentage by student" class="chart-img">
+      </div>
       <figcaption>Overall attendance % by student</figcaption>
     </figure>
   </div>
   <div class="chart-card">
     <figure>
-      <img id="imgDaily" src="/charts/daily.png?t=0" alt="Daily chart" class="chart-img">
+      <div class="chart-img-wrap">
+        <img id="imgDaily" src="/charts/daily.png?t=0" alt="Daily overall attendance percentage" class="chart-img">
+      </div>
       <figcaption>Daily overall attendance %</figcaption>
     </figure>
   </div>
   <div class="chart-card wide">
     <figure>
-      <img id="imgSubjects" src="/charts/subjects.png?t=0" alt="Subjects chart" class="chart-img">
-      <figcaption>Subject average attendance by section</figcaption>
+      <div class="chart-img-wrap">
+        <img id="imgSubjects" src="/charts/subjects.png?t=0" alt="Subject average attendance percentage by section" class="chart-img">
+      </div>
+      <figcaption>Subject average attendance % by section</figcaption>
     </figure>
   </div>
 </section>
 
-<section class="card wide" style="margin-top:12px;">
-  <div class="section-head" style="align-items:center; gap:10px;">
+<section class="card wide">
+  <div class="section-head">
     <h2>Shortage Report</h2>
     <div class="toolbar">
-      <input type="search" id="shortageSearch" class="field-input" placeholder="Filter students&hellip;" style="max-width:260px;">
-      <select id="shortageSort" class="field-input" style="max-width:170px;">
-        <option value="pct">Sort: lowest % first</option>
-        <option value="roll">Sort: roll number</option>
-      </select>
-      <div class="export-buttons">
-        <a href="/export/shortage?format=csv" class="btn btn-sm">Download CSV</a>
-        <a href="/export/shortage?format=txt" class="btn btn-sm">Download TXT</a>
+      <input type="search" id="shortageSearch" class="field-input" placeholder="Filter students&hellip;" style="width:240px;">
+      <div class="custom-dropdown sort-dropdown" id="sortDropdown" tabindex="0" role="combobox" aria-expanded="false" aria-haspopup="listbox">
+        <input type="hidden" name="sort" id="sortValue" value="pct">
+        <div class="dropdown-display" id="sortDisplay" role="button">Sort: lowest % first</div>
+        <ul class="dropdown-list" id="sortList" role="listbox" hidden>
+          <li class="dropdown-option selected" role="option" data-value="pct">Sort: lowest % first</li>
+          <li class="dropdown-option" role="option" data-value="roll">Sort: roll number</li>
+        </ul>
       </div>
     </div>
   </div>
-  <button class="btn btn-outline" id="refreshCharts" style="margin:0 0 10px 0;">
-    <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 4v3a10 10 0 0 1-3.36 6.85 1 1 0 0 0-1.5-.87L17.65 9.58A8 8 0 1 0 5 20h3a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    Refresh Charts
-  </button>
-  <div class="table-wrap" style="margin-top:10px;">
+  <div class="table-wrap">
     <table class="data-table" id="shortageTable">
       <thead>
         <tr><th>Roll No</th><th>Name</th><th>Section</th><th>Overall %</th><th>Classes Needed</th></tr>
@@ -52,8 +69,8 @@
   </div>
   <p class="hint" id="shortageHint" hidden>No students below the 75% threshold.</p>
 </section>
+{% endblock %}
 
 {% block scripts %}
-<script src="{{ url_for('static', filename='js/analytics.js') }}"></script>
-{% endblock %}
+<script type="module" src="{{ url_for('static', filename='js/analytics.js') }}"></script>
 {% endblock %}

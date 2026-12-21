@@ -1,8 +1,8 @@
 /* Mark Attendance page: live absentee chip preview via /api/attendance/preview,
    overwrite confirmation modal, and commit via /api/attendance. */
 
-import { toast, showLoading, fetchJson, CustomDropdown, ConfirmModal,
-       escapeHtml } from "./app.js";
+import { toast, showLoading, fetchJson, CustomDropdown,
+       escapeHtml, refreshShortagePill } from "./app.js";
 
 const dateInput = document.getElementById("markDate");
 const subjectDropdownEl = document.getElementById("subjectDropdown");
@@ -161,8 +161,7 @@ async function commitAttendance(date, subject, section, absentees, overwrite) {
     markResult.className = "result";
     markResult.innerHTML = `<strong>Saved.</strong> Present ${data.present} &middot; Absent ${data.absent} &middot; New rows ${data.marked}${data.overwritten ? ` &middot; replaced ${data.overwritten}` : ""}`;
     toast("Attendance saved successfully.", "success");
-    const pill = document.getElementById("shortage-pill");
-    if (pill) pill.textContent = "Refreshing shortage count&hellip;";
+    refreshShortagePill();
   } catch (err) {
     if (err.status === 409) {
       conflictBanner.hidden = false;

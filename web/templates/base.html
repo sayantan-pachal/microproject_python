@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}Student Attendance{% endblock %}</title>
+<link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
 </head>
 <body>
@@ -37,27 +38,23 @@
         Analytics
       </a>
     </nav>
-    <div class="sidebar-footer" style="margin-top:auto;">
-      <div class="muted small" style="padding:0 14px 8px;">{{ server_url }}</div>
-    </div>
   </aside>
 
   <div class="wrap">
     <header class="topbar">
       <div class="topbar-left">
         <h1 class="page-title">{% block page_title %}{% endblock %}</h1>
-        <div class="url-badge">{{ server_url }}</div>
       </div>
       <div class="topbar-right">
         <span class="alert-pill" id="shortage-pill">Checking&hellip;</span>
         <div class="export-dropdown" id="exportDropdown">
-          <button class="btn btn-outline" id="exportTrigger" aria-haspopup="true" aria-expanded="false">
+          <button type="button" class="btn btn-outline" id="exportTrigger" aria-haspopup="true" aria-expanded="false">
             <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="7 10 12 15 17 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="12" y1="15" x2="12" y2="3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Export Report
           </button>
-          <div class="dropdown-menu" id="exportMenu">
-            <a class="dropdown-item" href="/export/shortage?format=csv">CSV</a>
-            <a class="dropdown-item" href="/export/shortage?format=txt">TXT</a>
+          <div class="dropdown-menu" id="exportMenu" role="menu" hidden>
+            <a class="dropdown-item" role="menuitem" href="/export/shortage?format=csv">CSV Report</a>
+            <a class="dropdown-item" role="menuitem" href="/export/shortage?format=txt">TXT Report</a>
           </div>
         </div>
       </div>
@@ -70,7 +67,7 @@
 <div id="toast-container"></div>
 <div id="backdrop" class="backdrop"></div>
 
-<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+<script type="module" src="{{ url_for('static', filename='js/app.js') }}"></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

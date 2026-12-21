@@ -73,14 +73,13 @@ export async function fetchJson(input, init = {}) {
    primary control. */
 export class CustomDropdown {
   constructor({ element, valueField, displayField, listField,
-                options = [], onChange, placeholder = "Select&hellip;" }) {
+                options = null, onChange, placeholder = "Select\u2026" }) {
     this.element = element;
     this.valueField = valueField;
     this.displayField = displayField;
     this.listField = listField;
     this.placeholder = placeholder;
     this.onChange = onChange;
-    this.options = options; // [{value, label}]
     this.selected = null;
     this.highlight = -1;
 
@@ -88,14 +87,30 @@ export class CustomDropdown {
     this.list = element.querySelector(listField);
     this.valueInput = element.querySelector(valueField);
 
+    if (Array.isArray(options)) {
+      this.options = options;
+    } else {
+      // Hydrate from server-rendered <li role="option" data-value="..."> items.
+      this.options = Array.from(this.list.querySelectorAll("[role=option]")).map((el) => ({
+        value: el.dataset.value,
+        label: el.textContent.trim(),
+      }));
+      if (this.display.textContent.trim()) {
+        this.placeholder = this.display.textContent.trim();
+      }
+    }
+
     this.display.addEventListener("click", (e) => {
       e.stopPropagation();
       this.toggle();
     });
     this.element.addEventListener("keydown", (e) => this.onKeyDown(e));
     this.list.addEventListener("mousedown", (e) => {
-      e.preventDefault();
-      if (e.target.matches("[role=option]")) this.selectOption(e.target);
+      const optEl = e.target.closest("[role=option]");
+      if (optEl) {
+        e.preventDefault();
+        this.selectOption(optEl);
+      }
     });
     document.addEventListener("click", (e) => {
       if (!this.element.contains(e.target)) this.close();
@@ -242,3 +257,62 @@ export class ConfirmModal {
     if (this.resolve) { const r = this.resolve; this.resolve = null; r(!!value); }
   }
 }
+
+/* ------------------------------------------------------ Shared shell init
+   Updates the top-bar shortage badge via /api/summary and wires the
+   Export Report popover dropdown on every page. */
+export async function refreshShortagePill() {
+  const pill = document.getElementById("shortage-pill");
+  if (!pill) return;
+  try {
+    const summary = await fetchJson("/api/summary");
+    const count = Number(summary.shortage_count || 0);
+    if (count === 0) {
+      pill.textContent = "All students ≥ 75%";
+      pill.classList.remove("bad");
+      pill.classList.add("ok");
+    } else {
+      pill.textContent = `${count} below 75%`;
+      pill.classList.remove("ok");
+      pill.classList.add("bad");
+    }
+  } catch (_err) {
+    pill.textContent = "Status unavailable";
+    pill.classList.remove("ok", "bad");
+  }
+}
+
+function initExportDropdown() {
+  const wrapper = document.getElementById("exportDropdown");
+  const trigger = document.getElementById("exportTrigger");
+  const menu = document.getElementById("exportMenu");
+  if (!wrapper || !trigger || !menu) return;
+
+  const setOpen = (open) => {
+    menu.hidden = !open;
+    menu.classList.toggle("open", open);
+    trigger.setAttribute("aria-expanded", open ? "true" : "false");
+  };
+
+  setOpen(false);
+
+  trigger.addEventListener("click", (e) => {
+    e.stopPropagation();
+    setOpen(!menu.classList.contains("open"));
+  });
+
+  menu.addEventListener("click", () => {
+    setOpen(false);
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!wrapper.contains(e.target)) setOpen(false);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setOpen(false);
+  });
+}
+
+refreshShortagePill();
+initExportDropdown();

@@ -13,7 +13,7 @@ if str(ROOT) not in sys.path:
 from core.seed import seed_if_missing
 from core.register import AttendanceRegister, AttendanceError, AttendanceConflict
 from core.charts import save_all_charts
-from core.constants import SHORTAGE_THRESHOLD
+from core.constants import EXPORTS_DIR, SHORTAGE_THRESHOLD
 from core.exporter import export_shortage
 
 # Best-effort UTF-8 output on Windows consoles (default cp1252) so
@@ -372,7 +372,7 @@ class CLI:
 
     # ------------------------------------------------------------ charts
     def _save_charts(self) -> None:
-        saved = save_all_charts(self.register, "exports")
+        saved = save_all_charts(self.register, EXPORTS_DIR)
         print("\nCharts saved:")
         for name, path in saved.items():
             print(f"  {name}: {path}")

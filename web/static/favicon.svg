@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="pyBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4B8BBE"/>
+      <stop offset="100%" stop-color="#306998"/>
+    </linearGradient>
+    <linearGradient id="pyYellow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE873"/>
+      <stop offset="100%" stop-color="#FFD43B"/>
+    </linearGradient>
+  </defs>
+  <!-- Top blue snake -->
+  <path fill="url(#pyBlue)" d="M31.8 6c-13.2 0-12.4 5.7-12.4 5.7v5.9h12.6v1.8H14.5S6 18.4 6 31.8c0 13.3 7.4 12.8 7.4 12.8h4.4v-6.2s-.2-7.4 7.3-7.4h12.5s7 .1 7-6.8V12.8S45.7 6 31.8 6zm-6.9 3.9a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4z"/>
+  <!-- Bottom yellow snake -->
+  <path fill="url(#pyYellow)" d="M32.2 58c13.2 0 12.4-5.7 12.4-5.7v-5.9H32v-1.8h17.5s8.5 1 8.5-12.4c0-13.3-7.4-12.8-7.4-12.8h-4.4v6.2s.2 7.4-7.3 7.4H26.4s-7-.1-7 6.8v11.4S18.3 58 32.2 58zm6.9-3.9a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4z"/>
+</svg>

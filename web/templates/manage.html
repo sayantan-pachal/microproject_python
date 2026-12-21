@@ -124,8 +124,8 @@
     </div>
   </div>
 </div>
+{% endblock %}
 
 {% block scripts %}
-<script src="{{ url_for('static', filename='js/manage.js') }}"></script>
-{% endblock %}
+<script type="module" src="{{ url_for('static', filename='js/manage.js') }}"></script>
 {% endblock %}

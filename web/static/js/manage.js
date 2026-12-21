@@ -1,7 +1,7 @@
 /* Manage page: student & subject CRUD via fetch API, inline create/edit
    modals, delete confirmation showing linked attendance rows. */
 
-import { toast, fetchJson, showLoading, ConfirmModal } from "./app.js";
+import { toast, fetchJson, showLoading, ConfirmModal, escapeHtml, refreshShortagePill } from "./app.js";
 
 const confirmModal = new ConfirmModal({
   element: document.getElementById("deleteModal"),
@@ -34,8 +34,8 @@ function studentRow(s) {
     <td>${escapeHtml(s.section)}</td>
     <td>${escapeHtml(s.email || "&mdash;")}</td>
     <td class="num">
-      <button class="btn btn-sm" type="button" data-action="edit" data-roll="${escapeHtml(s.roll_no)}" title="Edit">Edit</button>
-      <button class="btn btn-sm" type="button" data-action="delete" data-roll="${escapeHtml(s.roll_no)}" data-name="${escapeHtml(s.name)}" title="Delete">Delete</button>
+      <button class="btn btn-sm btn-outline" type="button" data-action="edit" data-roll="${escapeHtml(s.roll_no)}" title="Edit">Edit</button>
+      <button class="btn btn-sm btn-outline" type="button" data-action="delete" data-roll="${escapeHtml(s.roll_no)}" data-name="${escapeHtml(s.name)}" title="Delete">Delete</button>
     </td>`;
   return tr;
 }
@@ -63,15 +63,13 @@ function subjectRow(s) {
     <td>${escapeHtml(s.name)}</td>
     <td>${escapeHtml(s.faculty || "&mdash;")}</td>
     <td class="num">
-      <button class="btn btn-sm" type="button" data-action="edit" data-code="${escapeHtml(s.code)}" title="Edit">Edit</button>
-      <button class="btn btn-sm" type="button" data-action="delete" data-code="${escapeHtml(s.code)}" data-name="${escapeHtml(s.name)}" title="Delete">Delete</button>
+      <button class="btn btn-sm btn-outline" type="button" data-action="edit" data-code="${escapeHtml(s.code)}" title="Edit">Edit</button>
+      <button class="btn btn-sm btn-outline" type="button" data-action="delete" data-code="${escapeHtml(s.code)}" data-name="${escapeHtml(s.name)}" title="Delete">Delete</button>
     </td>`;
   return tr;
 }
 
-function escapeHtml(text) {
-  const d = document.createElement("div"); d.textContent = text == null ? "" : String(text); return d.innerHTML;
-}
+
 
 /* ---------- tabs ---------- */
 const tabStudents = document.getElementById("tabStudents");
@@ -309,6 +307,7 @@ async function confirmDeleteCascade(kind, id, linkedRows) {
       await fetchJson(`/api/students/${id}?cascade=true`, { method: "DELETE" });
       toast("Student and linked records deleted.", "success");
       loadStudents();
+      refreshShortagePill();
     } else {
       await fetchJson(`/api/subjects/${id}?cascade=true`, { method: "DELETE" });
       toast("Subject and linked records deleted.", "success");

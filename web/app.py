@@ -21,9 +21,10 @@ def create_app(register) -> Flask:
     # Export directory (overridable in tests to write to a temp dir).
     app.config["EXPORT_DIR"] = EXPORTS_DIR
 
-    @app.context_processor
-    def _inject_url():
-        return {"server_url": request.host_url.rstrip("/")}
+    @app.get("/favicon.ico")
+    def favicon():
+        icon_path = Path(app.static_folder) / "favicon.svg"
+        return send_file(icon_path, mimetype="image/svg+xml")
 
     # ----------------------------------------------------------------- pages
     @app.get("/")

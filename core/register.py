@@ -281,7 +281,7 @@ class AttendanceRegister:
         self._students[roll] = student
         self._save_students()
 
-    def update_student(self, roll_no: str, **fields) -> None:
+    def update_student(self, roll_no: str, /, **fields) -> None:
         self._sync_if_stale()
         roll = roll_no.strip().upper()
         student = self._students.get(roll)
@@ -348,7 +348,7 @@ class AttendanceRegister:
         self._sync_faculty(subject)
         self._save_subjects()
 
-    def update_subject(self, code: str, **fields) -> None:
+    def update_subject(self, code: str, /, **fields) -> None:
         self._sync_if_stale()
         code = code.strip().upper()
         subject = self._subjects.get(code)
