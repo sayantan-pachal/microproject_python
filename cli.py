@@ -4,25 +4,24 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
-from typing import Callable
 
 ROOT = Path(__file__).resolve().parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from core.seed import seed_if_missing
-from core.register import AttendanceRegister, AttendanceError, AttendanceConflict
 from core.charts import save_all_charts
 from core.constants import EXPORTS_DIR, SHORTAGE_THRESHOLD
 from core.exporter import export_shortage
+from core.register import AttendanceConflict, AttendanceError, AttendanceRegister
+from core.seed import seed_if_missing
+from models.person import Faculty, Student
+from models.subject import Subject
 
-# Best-effort UTF-8 output on Windows consoles (default cp1252) so
-# non-ASCII student/subject names never crash the CLI. Safe to no-op
-# on streams that lack reconfigure (e.g. redirected/piped output).
+# Reconfigure stdout to UTF-8 on Windows consoles so non-ASCII names print cleanly.
 if hasattr(sys.stdout, "reconfigure"):
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except Exception:  # pragma: no cover - best effort
+    except Exception:
         pass
 
 MENU = """
@@ -45,21 +44,6 @@ MENU = """
 def _prompt(message: str, default: str | None = None) -> str:
     suffix = f" [{default}]" if default is not None else ""
     return input(f"{message}{suffix}: ").strip() or default or ""
-
-
-def _prompt_int(message: str, default: int | None = None) -> int | None:
-    while True:
-        raw = _prompt(message, str(default) if default is not None else None)
-        if raw == "":
-            return default
-        try:
-            return int(raw)
-        except ValueError:
-            print("  Please enter a valid whole number.")
-
-
-def _press_enter() -> None:
-    input("\nPress Enter to continue...")
 
 
 class CLI:
@@ -131,7 +115,6 @@ class CLI:
         if not roll or not name or not section:
             print("  Roll number, name and section are required.")
             return
-        from models.person import Student
         try:
             self.register.add_student(Student(roll_no=roll, name=name,
                                               section=section))
@@ -221,8 +204,6 @@ class CLI:
         if not code or not name:
             print("  Code and name are required.")
             return
-        from models.person import Faculty
-        from models.subject import Subject
         fac = Faculty(faculty_id=faculty.replace(" ", "").upper() or "FACULTY",
                       name=faculty or "Unassigned")
         try:
@@ -243,7 +224,6 @@ class CLI:
         faculty = _prompt(f"Faculty [{subject.faculty.name if subject.faculty else ''}]",
                           subject.faculty.name if subject.faculty else "")
         try:
-            from models.person import Faculty
             fac = Faculty(faculty_id=faculty.replace(" ", "").upper() or "FACULTY",
                           name=faculty or "Unassigned")
             self.register.update_subject(code, code=new_code, name=name,

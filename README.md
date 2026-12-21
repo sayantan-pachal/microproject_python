@@ -239,13 +239,13 @@ cd attendance_system
 pip install -r requirements.txt
 
 # 3. Launch the interactive CLI menu
-python main.py
+python main.py --cli
 
 # 4. Or launch the localhost web dashboard directly
 python main.py --web
 ```
 
-`main.py` automatically scans ports `5000`–`5019` for an open port, prints the live `http://127.0.0.1:<port>` URL in the terminal, opens your default browser, and exits cleanly on `Ctrl+C`.
+`main.py` supports both modes explicitly (`--cli` is also the default if no flag is passed). In `--web` mode it scans ports `5000`–`5019` for an open port, prints the live `http://127.0.0.1:<port>` URL in the terminal, opens your default browser, and exits cleanly on `Ctrl+C`.
 
 ---
 

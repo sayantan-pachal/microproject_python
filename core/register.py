@@ -9,25 +9,24 @@ guarded by a threading lock so the Flask dev server and CLI can coexist.
 from __future__ import annotations
 
 import csv
+import math
 import os
 import re
-import threading
 import tempfile
+import threading
 from datetime import date
 from fractions import Fraction
 from pathlib import Path
 from typing import Iterable
 
-from models.person import Student, Faculty
-from models.subject import Subject
-
 from core.constants import (
-    SHORTAGE_THRESHOLD,
-    STATUS_PRESENT,
-    STATUS_ABSENT,
-    VALID_STATUSES,
     CSV_ENCODING,
+    SHORTAGE_THRESHOLD,
+    STATUS_ABSENT,
+    STATUS_PRESENT,
 )
+from models.person import Faculty, Student
+from models.subject import Subject
 
 _THRESHOLD = Fraction(SHORTAGE_THRESHOLD, 100)  # 75% -> 3/4
 _TOKEN_SPLIT = re.compile(r"[,\s;]+")
@@ -549,8 +548,7 @@ class AttendanceRegister:
         if present * r.denominator >= total * r.numerator:
             return 0
         value = (r * total - present) / (1 - r)
-        import math
-        return max(0, int(__import__("math").ceil(value)))
+        return max(0, int(math.ceil(value)))
 
     def student_overall(self, roll_no: str) -> dict | None:
         student = self.get_student(roll_no)

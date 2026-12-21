@@ -12,14 +12,14 @@ import io
 import math
 from pathlib import Path
 
-# Must be set before importing any canvas/figure classes.
-import matplotlib  # noqa: E402
-matplotlib.use("Agg")  # noqa: E402
+# Select the non-interactive Agg backend before importing canvas/figure classes.
+import matplotlib
+matplotlib.use("Agg")
 
-from matplotlib.figure import Figure  # noqa: E402
-from matplotlib.backends.backend_agg import FigureCanvasAgg  # noqa: E402
-from matplotlib.patches import Patch  # noqa: E402
-from matplotlib.lines import Line2D  # noqa: E402
+from matplotlib.backends.backend_agg import FigureCanvasAgg
+from matplotlib.figure import Figure
+from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
 
 # Dark-mode palette matched EXACTLY to CSS --surface (#131b2e) so charts
 # sit seamlessly inside .chart-card without a jarring black box.

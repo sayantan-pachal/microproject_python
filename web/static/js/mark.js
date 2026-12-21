@@ -13,7 +13,6 @@ const conflictBanner = document.getElementById("conflictBanner");
 const conflictDetail = document.getElementById("conflictDetail");
 const confirmOverwrite = document.getElementById("confirmOverwrite");
 const previewWrap = document.getElementById("previewWrap");
-const previewTitle = document.getElementById("previewTitle");
 const previewMeta = document.getElementById("previewMeta");
 const previewCounts = document.getElementById("previewCounts");
 const previewChips = document.getElementById("previewChips");

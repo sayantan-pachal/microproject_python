@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import random
 import sys
 import tempfile
 import unittest
@@ -12,18 +13,14 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from core.register import AttendanceRegister, AttendanceError, AttendanceConflict
-from core.constants import SHORTAGE_THRESHOLD, STUDENTS_CSV
-import core.constants as constants
-import core.exporter as exporter
+import cli
 import core.charts as charts
-from web.app import create_app
-from models.person import Student, Faculty
+import core.exporter as exporter
+from core.constants import SHORTAGE_THRESHOLD
+from core.register import AttendanceConflict, AttendanceError, AttendanceRegister
+from models.person import Faculty, Student
 from models.subject import Subject
-
-# Import the CLI module to confirm F-01 (SHORTAGE_THRESHOLD is importable
-# and CLI Option 5 no longer raises NameError).
-import cli  # noqa: E402
+from web.app import create_app
 
 
 def make_register(tmpdir):
@@ -295,7 +292,7 @@ class ChartTests(unittest.TestCase):
         reg = make_register(tmp)
         seed._write_students(reg.students_csv)
         seed._write_subjects(reg.subjects_csv)
-        seed._write_attendance(reg.attendance_csv, __import__("random").Random(seed.RANDOM_SEED))
+        seed._write_attendance(reg.attendance_csv, random.Random(seed.RANDOM_SEED))
         reg.reload()
 
         self.assertEqual(reg.sections(), ["A", "B", "C"])
@@ -413,7 +410,7 @@ class FlaskTests(unittest.TestCase):
 
 
 class ApiStudentsStatsTests(unittest.TestCase):
-    """F-02 regression: /api/students must return real overall attendance stats."""
+    """Ensure /api/students returns real overall attendance statistics."""
 
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
@@ -456,7 +453,7 @@ class ApiStudentsStatsTests(unittest.TestCase):
 
 
 class ExternalSyncTests(unittest.TestCase):
-    """F-03 regression: external CSV writes are auto-detected (_sync_if_stale)."""
+    """Ensure external CSV writes are auto-detected via _sync_if_stale."""
 
     def test_external_write_picked_up_without_reload(self):
         reg = make_register(tempfile.mkdtemp())
@@ -488,7 +485,7 @@ class ExternalSyncTests(unittest.TestCase):
 
 
 class CLIShortageTests(unittest.TestCase):
-    """F-01 regression: CLI Option 5 (_shortage_list) runs without NameError."""
+    """Ensure CLI Option 5 (_shortage_list) uses SHORTAGE_THRESHOLD cleanly."""
 
     def test_cli_imports_threshold(self):
         self.assertEqual(cli.SHORTAGE_THRESHOLD, 75)

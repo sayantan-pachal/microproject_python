@@ -2,18 +2,17 @@
 
 from __future__ import annotations
 
-import io
-import json
-from datetime import date, datetime
+from datetime import date
 from pathlib import Path
 
-from flask import (Flask, render_template, request, jsonify,
-                   send_file, abort)
+from flask import Flask, abort, jsonify, render_template, request, send_file
 
-from core.charts import chart_bytes, CHART_NAMES
+from core.charts import CHART_NAMES, chart_bytes
+from core.constants import BAD_REQUEST, CONFLICT, EXPORTS_DIR, NOT_FOUND, OK
 from core.exporter import export_shortage
-from core.register import AttendanceError, AttendanceConflict
-from core.constants import BAD_REQUEST, NOT_FOUND, CONFLICT, OK, EXPORTS_DIR
+from core.register import AttendanceConflict, AttendanceError
+from models.person import Faculty, Student
+from models.subject import Subject
 
 
 def create_app(register) -> Flask:
@@ -106,7 +105,6 @@ def create_app(register) -> Flask:
         email = (payload.get("email") or "").strip() or None
         if not roll or not name or not section:
             return _error("roll_no, name and section are required", BAD_REQUEST)
-        from models.person import Student
         try:
             register.add_student(Student(roll_no=roll, name=name,
                                          section=section, email=email))
@@ -190,8 +188,6 @@ def create_app(register) -> Flask:
         faculty_name = (payload.get("faculty") or "").strip()
         if not code or not name:
             return _error("code and name are required", BAD_REQUEST)
-        from models.person import Faculty
-        from models.subject import Subject
         fac = Faculty(faculty_id=faculty_name.replace(" ", "").upper()
                       or "FACULTY", name=faculty_name or "Unassigned")
         try:
