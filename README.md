@@ -25,7 +25,7 @@
 
 > **Python Mini Project | Group 2: Student Attendance and Shortage Alert**  
 > **100% Local & Offline:** Zero CDN dependencies, zero database server, zero build step  
-> **Created &amp; Documented by:** **Sayantan Pachal**
+> **Created &amp; Documented by:** **Project Contributors**
 </div>
 <br>
 
@@ -313,6 +313,51 @@ The `unittest` suite covers exact fraction recovery math, `T = 0` handling, abse
 <div align="center">
   <p>
     <sub><b>AttendanceAlert</b> — Group 2 Python Mini Project. Built with Python, Flask, and Matplotlib.</sub><br />
-    <sub>Created &amp; Documented by <b>Sayantan Pachal</b></sub>
+    <sub>Created &amp; Documented by <b>Project Contributors</b></sub>
   </p>
 </div>
+
+## 👥 Contributors
+
+This project was developed collaboratively by the following team members:
+
+<table>
+  <tr>
+    <td align="center" width="25%">
+      <a href="https://github.com/sayantan-pachal">
+        <img src="https://github.com/sayantan-pachal.png" width="100px;" alt="Sayantan Pachal"/>
+        <br />
+        <b>Sayantan Pachal</b>
+      </a>
+      <br />
+      <sub>@sayantan-pachal</sub>
+    </td>
+    <td align="center" width="25%">
+      <a href="https://github.com/Koushani5X">
+        <img src="https://github.com/Koushani5X.png" width="100px;" alt="Koushani Halder"/>
+        <br />
+        <b>Koushani Halder</b>
+      </a>
+      <br />
+      <sub>@Koushani5X</sub>
+    </td>
+    <td align="center" width="25%">
+      <a href="https://github.com/shounakdas88">
+        <img src="https://github.com/shounakdas88.png" width="100px;" alt="Shounak Das"/>
+        <br />
+        <b>Shounak Das</b>
+      </a>
+      <br />
+      <sub>@shounakdas88</sub>
+    </td>
+    <td align="center" width="25%">
+      <a href="https://github.com/sayandip-pati">
+        <img src="https://github.com/sayandip-pati.png" width="100px;" alt="Sayandip Pati"/>
+        <br />
+        <b>Sayandip Pati</b>
+      </a>
+      <br />
+      <sub>@sayandip-pati</sub>
+    </td>
+  </tr>
+</table>
