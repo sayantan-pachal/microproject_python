@@ -1,0 +1,28 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Generated reports & saved chart exports
+exports/*
+!exports/.gitkeep
+
+# Temporary files & logs
+*.tmp
+*.log
+
+# Local environment secrets (if added later)
+.env
+.env.*
+
+# Editor & Windows clutter
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
