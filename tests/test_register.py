@@ -289,6 +289,25 @@ class ChartTests(unittest.TestCase):
             data = charts.chart_bytes(reg, name)
             self.assertTrue(data.startswith(b"\x89PNG"), f"{name} not PNG")
 
+    def test_three_section_grouped_chart_and_seed_integrity(self):
+        from core import seed
+        tmp = tempfile.mkdtemp()
+        reg = make_register(tmp)
+        seed._write_students(reg.students_csv)
+        seed._write_subjects(reg.subjects_csv)
+        seed._write_attendance(reg.attendance_csv, __import__("random").Random(seed.RANDOM_SEED))
+        reg.reload()
+
+        self.assertEqual(reg.sections(), ["A", "B", "C"])
+        self.assertEqual(len(reg.list_students()), 30)
+        self.assertEqual(len(reg.list_subjects()), 5)
+        self.assertEqual(len(reg._records), 30 * 5 * seed.SESSIONS_PER_SUBJECT)
+        # Every section has students and no orphan records exist
+        self.assertTrue(all(k[2] in reg._students and k[1] in reg._subjects for k in reg._records))
+        for name in charts.CHART_NAMES:
+            data = charts.chart_bytes(reg, name)
+            self.assertTrue(data.startswith(b"\x89PNG"), f"{name} not PNG")
+
 
 class FlaskTests(unittest.TestCase):
     def setUp(self):

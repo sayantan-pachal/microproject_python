@@ -31,6 +31,7 @@ MUTED = "#94a3b8"
 EMERALD = "#34d399"      # >= 75%
 TEAL = "#38bdf8"         # primary accent / daily series
 ORANGE = "#fb923c"       # section B bar color
+VIOLET = "#a78bfa"       # section C bar color
 CORAL = "#fb7185"        # < 75%
 THRESHOLD_COLOR = "#f43f5e"
 
@@ -111,7 +112,7 @@ def _png_bytes(fig: Figure) -> bytes:
 
 def students_chart(register) -> bytes:
     """Overall attendance % by student, sorted ascending; 75% threshold line."""
-    fig = _new_figure(width=9.6, height=4.6)
+    fig = _new_figure(width=10.5, height=4.6)
     rows = []
     for student in register._students.values():
         stats = register.student_overall(student.roll_no)
@@ -149,7 +150,7 @@ def students_chart(register) -> bytes:
 
     ax.set_xticks(range(len(labels)))
     ax.set_xticklabels(labels, rotation=52, ha="right",
-                       fontsize=7.6 if len(labels) > 18 else 8.4)
+                       fontsize=7.3 if len(labels) > 24 else (7.6 if len(labels) > 18 else 8.4))
 
     _top_legend(ax, [
         Patch(facecolor=CORAL, label="Below 75%"),
@@ -217,12 +218,12 @@ def subjects_chart(register) -> bytes:
 
     ax = fig.add_subplot(111)
     codes = sorted(avgs.keys())
-    section_colors = [TEAL, ORANGE, EMERALD, "#a78bfa"]
+    section_colors = [TEAL, ORANGE, VIOLET, EMERALD]
 
     if len(sections) >= 2:
         title = "Subject Average Attendance % by Section"
         xlabel = "Subject"
-        width = min(0.36, 0.76 / max(1, len(sections)))
+        width = min(0.26, 0.78 / max(1, len(sections)))
         x = list(range(len(codes)))
         handles = []
         for i, section in enumerate(sections):
@@ -230,7 +231,7 @@ def subjects_chart(register) -> bytes:
             values = [avgs[code].get(section) for code in codes]
             xs = [xi + (i - (len(sections) - 1) / 2) * width for xi in x]
             present_vals = [v if v is not None else 0 for v in values]
-            bars = ax.bar(xs, present_vals, width=width * 0.92,
+            bars = ax.bar(xs, present_vals, width=width * 0.90,
                           color=color, zorder=3)
             for bar, v in zip(bars, values):
                 if v is None:
@@ -238,7 +239,8 @@ def subjects_chart(register) -> bytes:
                 ax.annotate(f"{v:.0f}%",
                             (bar.get_x() + bar.get_width() / 2, v + 2.2),
                             ha="center", va="bottom", color=TEXT,
-                            fontsize=8.3, fontfamily=FONT_FAMILY)
+                            fontsize=7.4 if len(sections) >= 3 else 8.3,
+                            fontfamily=FONT_FAMILY)
             handles.append(Patch(facecolor=color, label=f"Section {section}"))
         ax.set_xticks(x)
         ax.set_xticklabels(codes, fontsize=9.2)
@@ -280,7 +282,7 @@ def subjects_chart(register) -> bytes:
     _style_axes(ax, title, xlabel, "Attendance %")
     ax.axhline(75, color=THRESHOLD_COLOR, linestyle="--", linewidth=1.4,
                alpha=0.95, zorder=4)
-    ax.set_ylim(0, 112)
+    ax.set_ylim(0, 114)
     ax.set_yticks([0, 25, 50, 75, 100])
     handles.append(Line2D([0], [0], color=THRESHOLD_COLOR, linestyle="--",
                           linewidth=1.4, label="75% threshold"))

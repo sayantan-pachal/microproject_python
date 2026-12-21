@@ -1,4 +1,4 @@
-<h1 align="center">📋 AttendanceAlert: Student Attendance & Shortage Alert</h1>
+<h1 align="center">📊 AttendanceAlert: Student Attendance &amp; Shortage Alert</h1>
 
 <h3 align="center">Dual-Interface OOP Attendance Engine with Real-Time Shortage Detection</h3>
 <br>
@@ -6,26 +6,26 @@
 <div align="center">
 
   <!-- Project Meta Badges -->
-  <img src="https://img.shields.io/badge/Course-Python_Mini_Project-0284c7?style=flat-square" alt="Python Mini Project" />
-  <img src="https://img.shields.io/badge/Group-2-4f46e5?style=flat-square" alt="Group 2" />
-  <img src="https://img.shields.io/badge/Threshold-75%25_Minimum-059669?style=flat-square" alt="75% Threshold" />
-  <img src="https://img.shields.io/badge/Storage-Local_CSV_(Atomic)-0f766e?style=flat-square" alt="Local CSV" />
+  <a href="#-problem-statement-overview"><img src="https://img.shields.io/badge/Python_Mini_Project-Group_2-0284c7?style=flat-square" alt="Group 2 Mini Project" /></a>
+  <a href="#-architecture--shared-core"><img src="https://img.shields.io/badge/Sections-A_%7C_B_%7C_C_(30_Students)-4f46e5?style=flat-square" alt="Sections A B C" /></a>
+  <a href="#-exact-recovery-math"><img src="https://img.shields.io/badge/Threshold-75%25_Minimum-059669?style=flat-square" alt="75% Threshold" /></a>
+  <a href="#-csv-data-schemas"><img src="https://img.shields.io/badge/Storage-Local_CSV_(Atomic)-0f766e?style=flat-square" alt="Local CSV" /></a>
 
   <!-- Technology Stack Badges -->
-  <img src="https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/Flask-3.x-000000?logo=flask&logoColor=white" alt="Flask" />
-  <img src="https://img.shields.io/badge/Matplotlib-Agg_Backend-11557c" alt="Matplotlib" />
-  <img src="https://img.shields.io/badge/Frontend-HTML_%2F_CSS_%2F_Vanilla_JS-1e293b" alt="HTML CSS JS" />
+  <a href="#"><img src="https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white" alt="Python" /></a>
+  <a href="#"><img src="https://img.shields.io/badge/Flask-3.x-000000?logo=flask&logoColor=white" alt="Flask" /></a>
+  <a href="#"><img src="https://img.shields.io/badge/Matplotlib-Agg_Backend-11557c" alt="Matplotlib" /></a>
+  <a href="#"><img src="https://img.shields.io/badge/Frontend-HTML_%2F_CSS_%2F_Vanilla_JS-1e293b" alt="HTML CSS JS" /></a>
 
 </div>
 
-**AttendanceAlert** is a lightweight, offline-first **Student Attendance & Shortage Alert** system powered by a single typed Python OOP engine (`AttendanceRegister`). Both an **interactive CLI menu** (`cli.py`) and a **dark-mode Flask web dashboard** (`web/app.py`) read and write the exact same CSV files under `data/` with atomic writes, external-edit auto-sync, exact fraction-based recovery math, and automated Matplotlib analytics.
+**AttendanceAlert** is a lightweight, offline-first **Student Attendance & Shortage Alert** system built around a single typed Python OOP engine (`AttendanceRegister`). Both an **interactive CLI menu** (`cli.py`) and a **dark-mode Flask web dashboard** (`web/app.py`) read and write the exact same CSV files under `data/` with atomic writes, external-edit auto-sync, exact fraction-based recovery math, and crisp Matplotlib analytics across **Sections A, B, and C**.
 
 <div align="center">
 
-> **Python Mini Project | Group 2**  
+> **Python Mini Project | Group 2: Student Attendance and Shortage Alert**  
 > **100% Local & Offline:** Zero CDN dependencies, zero database server, zero build step  
-> **Interfaces:** Interactive Terminal CLI + Localhost Flask Web Dashboard
+> **Created &amp; Documented by:** **Sayantan Pachal**
 </div>
 <br>
 
@@ -34,7 +34,7 @@
   <a href="#-problem-statement-overview"><img src="https://img.shields.io/badge/📌_Problem_Statement-0f172a?style=for-the-badge" alt="Problem Statement" /></a>
   <a href="#-architecture--shared-core"><img src="https://img.shields.io/badge/💡_Architecture-0f172a?style=for-the-badge" alt="Architecture" /></a>
   <a href="#️-core-system-capabilities"><img src="https://img.shields.io/badge/⚙️_Capabilities-0f172a?style=for-the-badge" alt="Capabilities" /></a>
-  <a href="#-folder-structure"><img src="https://img.shields.io/badge/📂_Structure-0f172a?style=for-the-badge" alt="Structure" /></a>
+  <a href="#-csv-data-schemas"><img src="https://img.shields.io/badge/📊_Data_Schemas-0f172a?style=for-the-badge" alt="Data Schemas" /></a>
   <a href="#-quick-start-guide-windows"><img src="https://img.shields.io/badge/🚀_Quick_Start-0f172a?style=for-the-badge" alt="Quick Start" /></a>
   <a href="#-rest-api-reference"><img src="https://img.shields.io/badge/📡_API_Docs-0f172a?style=for-the-badge" alt="API Docs" /></a>
 </div>
@@ -45,20 +45,21 @@
 
 | Attribute | Specification Details |
 | :--- | :--- |
-| **Project Title** | **Student Attendance & Shortage Alert** |
-| **Group** | **Group 2 — Python Mini Project** |
-| **Minimum Threshold** | **75%** overall attendance (`SHORTAGE_THRESHOLD = 75`) |
-| **Persistence** | Three UTF-8 CSV files (`students.csv`, `subjects.csv`, `attendance.csv`) |
-| **Interfaces** | Interactive CLI (`python main.py`) & Flask Dashboard (`python main.py --web`) |
-| **Charts & Exports** | 3 Matplotlib Agg PNG charts + CSV / fixed-width TXT shortage reports |
+| **Group** | **Group 2** |
+| **Project Title** | **Student Attendance and Shortage Alert** |
+| **Problem Statement** | Faculty must find students below **75%** attendance before exams. Manual totals across subjects are slow and error-prone. The group builds a system that records daily attendance and warns students early. |
+| **Core Features** | • Maintain student and subject lists<br>• Mark attendance for a class by entering only absentee roll numbers<br>• Show subject-wise and overall percentage for any student<br>• List students below 75% and the classes each must attend to recover<br>• Export a shortage report as a file |
+| **Data Files** | `students.csv` (roll number, name, section), `subjects.csv` (code, name, faculty), `attendance.csv` (date, subject, roll number, status) |
+| **Required Classes** | `Person` (base class) with `Student` and `Faculty`; `Subject`; `AttendanceRegister` for marking and reports |
+| **Required Charts** | Bar chart of attendance by student with a 75% line; line chart of daily attendance; grouped bars comparing subjects across sections |
 
 ### The Real-World Challenge
 
-1. **Slow Roll-Call Workflows:** Marking every present student one by one wastes class time. An absentee-only workflow marks only missing rolls and treats the rest of the section as present.
-2. **Floating-Point Rounding Errors:** Naive float comparisons (e.g., `74.999999%`) can misclassify borderline students right at the `75%` threshold.
+1. **Slow Roll-Call Workflows:** Calling and marking every present student wastes class time. An absentee-only workflow records only missing roll numbers and marks the rest of the section present.
+2. **Floating-Point Rounding Errors:** Naive float comparisons (e.g., `74.999999%`) can misclassify borderline students sitting right on the `75%` threshold.
 3. **Hidden Recovery Targets:** Knowing a student is below `75%` is not enough — faculty and students need the exact number of consecutive future classes required to recover.
-4. **Silent Overwrites & Bad Input:** Duplicate session entries or mistyped roll numbers from another section can corrupt historical attendance if not rejected atomically.
-5. **Delayed Reporting:** Faculty need instant, shareable shortage lists and visual charts without manually building spreadsheets.
+4. **Silent Overwrites & Bad Input:** Duplicate session entries or mistyped roll numbers from another section corrupt historical records if not rejected atomically.
+5. **Delayed Reporting:** Faculty need instant, shareable shortage lists and visual charts comparing students, daily trends, and subject performance across Sections `A`, `B`, and `C`.
 
 ---
 
@@ -76,7 +77,7 @@ flowchart TD
     subgraph Core ["Shared OOP Core (core/)"]
         REG["AttendanceRegister<br/>core/register.py"]
         SEED["Deterministic Seeder<br/>core/seed.py"]
-        MATH["Exact Fraction Math<br/>75% Threshold & Recovery"]
+        MATH["Exact Fraction Math<br/>75% Threshold &amp; Recovery"]
         CHART["Matplotlib Agg Charts<br/>core/charts.py"]
         EXP["CSV / TXT Exporter<br/>core/exporter.py"]
     end
@@ -112,6 +113,9 @@ flowchart TD
     class SCSV,BCSV,ACSV data
 ```
 
+> **Target End-Users:** Faculty, Class Coordinators, Students  
+> **Seeded Sample Dataset:** **30 students** across **Sections A, B, and C** (`A01`–`A10`, `B01`–`B10`, `C01`–`C10`), **5 CSE subjects**, **1,950 attendance rows**, **10 shortage students** (`< 75%`).
+
 ### OOP Domain Model
 
 | Class | Module | Responsibility |
@@ -122,9 +126,9 @@ flowchart TD
 | `Subject` | `models/subject.py` | Represents a course (`code`, `name`, assigned `Faculty`). |
 | `AttendanceRegister` | `core/register.py` | Thread-safe CSV-backed engine handling CRUD, marking, sync, and analytics. |
 
-### Exact Recovery Math (Zero Floating-Point Drift)
+### Exact Recovery Math
 
-Using `fractions.Fraction` with threshold $r = \frac{75}{100} = \frac{3}{4}$:
+Using `fractions.Fraction` with threshold $r = \frac{75}{100} = \frac{3}{4}$ (zero floating-point edge cases):
 
 - **Shortage condition:** a student with $P$ present out of $T$ total classes is below threshold if and only if:
   $$P \times 4 < T \times 3$$
@@ -137,7 +141,7 @@ Using `fractions.Fraction` with threshold $r = \frac{75}{100} = \frac{3}{4}$:
 ## ⚙️ Core System Capabilities
 
 ### 1. Absentee-Only Attendance Marking
-- Enter date (`YYYY-MM-DD`), subject code, section, and only the **absentee roll numbers** (comma/space separated; blank = all present).
+- Enter date (`YYYY-MM-DD`), subject code, section (dynamically lists all sections such as `A`, `B`, `C`), and only the **absentee roll numbers** (comma/space separated; blank = all present).
 - Case-insensitive normalization and automatic deduplication (`" a02 "` + `"A02"` → single `"A02"`).
 - **Zero partial writes:** any unknown or wrong-section roll rejects the entire batch before touching disk.
 - **Slice-level conflict protection:** marking an existing `(date, subject, section)` session raises `AttendanceConflict` (HTTP `409`) until explicitly overwritten, leaving other sections untouched.
@@ -146,7 +150,8 @@ Using `fractions.Fraction` with threshold $r = \frac{75}{100} = \frac{3}{4}$:
 - Every CSV save writes to a temp file in the same directory and swaps it in with `os.replace`, guarded by `threading.RLock`.
 - `_sync_if_stale()` tracks `(st_mtime_ns, st_size)` per file so edits made from the CLI or another process are picked up automatically without calling `reload()`.
 
-### 3. Student & Subject CRUD with Cascading Delete
+### 3. Dynamic Multi-Section Student & Subject CRUD
+- Supports **any section dynamically** from data (seeded with Sections `A`, `B`, and `C`: 10 students each).
 - Add, search, update (including renaming `roll_no` or `code`), and delete students and subjects from either the CLI or `/manage`.
 - Deleting a student or subject with linked attendance records returns the exact `linked_rows` count and requires explicit confirmation before cascading.
 
@@ -155,9 +160,9 @@ Built strictly with `Figure` + `FigureCanvasAgg` (never `pyplot`) using the dark
 
 | Chart | Route | Description |
 | :--- | :--- | :--- |
-| **Students** | `/charts/students.png` | Overall attendance % per student sorted ascending; red `< 75%`, green `≥ 75%`, dashed threshold line. |
-| **Daily** | `/charts/daily.png` | Daily overall attendance % trend with translucent area fill, crisp markers, and rotated date ticks. |
-| **Subjects** | `/charts/subjects.png` | Grouped bar chart comparing Section A and Section B averages per subject with top horizontal legend. |
+| **Students** | `/charts/students.png` | Bar chart of overall attendance % for all 30 students sorted ascending; coral `< 75%`, emerald `≥ 75%`, dashed threshold line, rotated roll labels (`52°`). |
+| **Daily** | `/charts/daily.png` | Line chart of daily overall attendance % with translucent area fill, crisp markers, and evenly spaced rotated date ticks. |
+| **Subjects** | `/charts/subjects.png` | Grouped bar chart comparing **Section A**, **Section B**, and **Section C** averages per subject (`CS301`–`CS305`) with top horizontal legend and `ylim(0, 114)` headroom. |
 
 ### 5. CSV & Fixed-Width TXT Shortage Exports
 - On-demand shortage reports include overall %, classes needed, and per-subject breakdowns.
@@ -167,13 +172,13 @@ Built strictly with `Figure` + `FigureCanvasAgg` (never `pyplot`) using the dark
 
 ## 📊 CSV Data Schemas
 
-All files live under `data/` (UTF-8 encoded, seeded deterministically on first run only if missing):
+All files live under `data/` (UTF-8 encoded, `newline=""`, seeded deterministically on first run only if missing):
 
-| File | Columns | Notes |
-| :--- | :--- | :--- |
-| `data/students.csv` | `roll_no,name,section,email` | `roll_no` and `section` normalized to uppercase; `email` optional. |
-| `data/subjects.csv` | `code,name,faculty` | `code` normalized to uppercase; links each subject to its `Faculty`. |
-| `data/attendance.csv` | `date,subject,roll_no,status` | Keyed by `(date, subject, roll_no)`; `status` is `P` or `A`. |
+| File | Columns | Seeded Rows | Notes |
+| :--- | :--- | :---: | :--- |
+| `data/students.csv` | `roll_no,name,section,email` | `30` | `A01`–`A10` (Sec A), `B01`–`B10` (Sec B), `C01`–`C10` (Sec C); `email` optional. |
+| `data/subjects.csv` | `code,name,faculty` | `5` | `CS301`–`CS305`, each linked to its `Faculty`. |
+| `data/attendance.csv` | `date,subject,roll_no,status` | `1,950` | Keyed by `(date, subject, roll_no)`; `status` is `P` or `A`. |
 
 ---
 
@@ -182,9 +187,9 @@ All files live under `data/` (UTF-8 encoded, seeded deterministically on first r
 ```text
 attendance_system/
 ├── data/                       # Shared CSV storage (seeded if missing)
-│   ├── attendance.csv
-│   ├── students.csv
-│   └── subjects.csv
+│   ├── attendance.csv          # 1,950 records (30 students x 5 subjects x 13 sessions)
+│   ├── students.csv            # 30 students across Sections A, B, and C
+│   └── subjects.csv            # 5 CSE subjects with assigned faculty
 ├── exports/                    # Generated CSV/TXT reports & saved chart PNGs
 │   └── .gitkeep
 ├── models/                     # OOP domain models
@@ -193,11 +198,11 @@ attendance_system/
 │   └── subject.py              # Subject
 ├── core/                       # Shared application engine
 │   ├── __init__.py
-│   ├── charts.py               # Matplotlib Agg chart generators
+│   ├── charts.py               # Matplotlib Agg chart generators (3-section ready)
 │   ├── constants.py            # Paths, SHORTAGE_THRESHOLD, status codes
 │   ├── exporter.py             # CSV & fixed-width TXT report exporter
 │   ├── register.py             # AttendanceRegister engine & recovery math
-│   └── seed.py                 # Deterministic initial dataset seeder
+│   └── seed.py                 # Deterministic 3-section sample dataset seeder
 ├── web/                        # Flask dashboard (100% local, no CDN)
 │   ├── __init__.py
 │   ├── app.py                  # App factory, HTML routes, JSON API, favicon
@@ -224,7 +229,7 @@ attendance_system/
 - **Python 3.10+** available as `python`
 - **pip**
 
-### Install & Run
+### Step-by-Step Setup
 
 ```powershell
 # 1. Move into the project folder
@@ -248,7 +253,7 @@ python main.py --web
 
 | Option | Action |
 | :---: | :--- |
-| `1` | View / Search / Add / Update / Delete Students (with cascade confirmation) |
+| `1` | View / Search / Add / Update / Delete Students (supports any section, cascade confirmation) |
 | `2` | View / Search / Add / Update / Delete Subjects (with cascade confirmation) |
 | `3` | Mark Attendance (absentee-only, slice overwrite confirmation) |
 | `4` | Student Attendance Lookup (overall + per-subject + classes needed) |
@@ -267,7 +272,7 @@ python main.py --web
 | Route | Description |
 | :--- | :--- |
 | `GET /` | Dashboard — shortage summary band, top shortage preview, recent sessions |
-| `GET /mark` | Mark Attendance — live absentee chip preview & overwrite banner |
+| `GET /mark` | Mark Attendance — dynamic section dropdown (A/B/C), live absentee chip preview & overwrite banner |
 | `GET /students` | Student Directory — live search & slide-out per-subject breakdown drawer |
 | `GET /manage` | Manage Lists — tabbed Student & Subject CRUD with cascade delete modal |
 | `GET /analytics` | Analytics — 3 Matplotlib charts, filterable/sortable shortage report, exports |
@@ -278,7 +283,7 @@ python main.py --web
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
 | `GET` | `/api/summary` | Totals, overall average %, and active `shortage_count` |
-| `GET` | `/api/students` | List/filter students with enriched `overall` attendance stats |
+| `GET` | `/api/students` | List/filter students (`?section=`, `?q=`) with enriched `overall` stats |
 | `POST` | `/api/students` | Add a new student (`409` on duplicate `roll_no`) |
 | `GET` | `/api/students/<roll_no>` | Full student detail with per-subject breakdown |
 | `PUT` | `/api/students/<roll_no>` | Update student fields (supports renaming `roll_no`) |
@@ -301,12 +306,13 @@ python main.py --web
 python -W default -m unittest discover -s tests -v
 ```
 
-The `unittest` suite covers exact fraction recovery math, `T = 0` handling, absentee-only marking and validation/conflict rules, atomic UTF-8 CSV round-trips, CRUD + cascade deletion, external-write auto-sync, CLI shortage output, report exporters, chart PNG generation, and Flask page/API routes.
+The `unittest` suite covers exact fraction recovery math, `T = 0` handling, absentee-only marking and validation/conflict rules, atomic UTF-8 CSV round-trips, CRUD + cascade deletion, external-write auto-sync, 3-section (`A`/`B`/`C`) seed integrity and grouped chart PNG rendering, CLI shortage output, report exporters, and Flask page/API routes.
 
 ---
 
 <div align="center">
   <p>
-    <sub><b>AttendanceAlert</b> — Group 2 Python Mini Project. Built with Python, Flask, and Matplotlib.</sub>
+    <sub><b>AttendanceAlert</b> — Group 2 Python Mini Project. Built with Python, Flask, and Matplotlib.</sub><br />
+    <sub>Created &amp; Documented by <b>Sayantan Pachal</b></sub>
   </p>
 </div>

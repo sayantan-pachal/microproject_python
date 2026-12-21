@@ -18,8 +18,9 @@ from core.constants import (
 
 RANDOM_SEED = 20240620
 
-# roll_no, name, section
+# 30 students across 3 sections: A01-A10, B01-B10, C01-C10
 STUDENTS = [
+    # Section A
     ("A01", "Aarav Desai", "A"),
     ("A02", "Vihaan Nair", "A"),
     ("A03", "Kavya Reddy", "A"),
@@ -30,10 +31,7 @@ STUDENTS = [
     ("A08", "Rohan Shah", "A"),
     ("A09", "Meera Kulkarni", "A"),
     ("A10", "Aditi Verma", "A"),
-    ("A11", "Kabir Das", "A"),
-    ("A12", "Neha Agarwal", "A"),
-    ("A13", "Riya Srinivasan", "A"),
-    ("A14", "Dev Mukherjee", "A"),
+    # Section B
     ("B01", "Aryan Singh", "B"),
     ("B02", "Sneha Rao", "B"),
     ("B03", "Karthik Pillai", "B"),
@@ -44,10 +42,17 @@ STUDENTS = [
     ("B08", "Tanya Joshi", "B"),
     ("B09", "Farhan Ansari", "B"),
     ("B10", "Kavita Nair", "B"),
-    ("B11", "Rohit Shetty", "B"),
-    ("B12", "Simran Kaur", "B"),
-    ("B13", "Akash Verma", "B"),
-    ("B14", "Mira Deshpande", "B"),
+    # Section C
+    ("C01", "Pranav Chatterjee", "C"),
+    ("C02", "Nandini Bose", "C"),
+    ("C03", "Ritik Malhotra", "C"),
+    ("C04", "Ishita Banerjee", "C"),
+    ("C05", "Yash Tiwari", "C"),
+    ("C06", "Shreya Sen", "C"),
+    ("C07", "Harshvardhan Dubey", "C"),
+    ("C08", "Pooja Chakraborty", "C"),
+    ("C09", "Nikhil Dutta", "C"),
+    ("C10", "Ankita Roy", "C"),
 ]
 
 # code, name, faculty
@@ -59,25 +64,36 @@ SUBJECTS = [
     ("CS305", "Software Engineering", "Dr. Pooja Nair"),
 ]
 
-# Target overall attendance rate per roll number. Values below 0.75 produce
-# shortage students; the mix targets ~8 students under 75% (critical <60%
-# plus borderline 68-74%).
+# Target overall attendance rate per roll number.
+# Mix targets 9 shortage students (<75%) spread across Sections A, B, and C
+# (both critical <62% and borderline 68-74%).
 TARGET_RATE = {
-    "A01": 0.94, "A02": 0.88, "A03": 0.96, "A04": 0.83, "A05": 0.72,
-    "A06": 0.90, "A07": 0.65, "A08": 0.86, "A09": 0.70, "A10": 0.95,
-    "A11": 0.55, "A12": 0.81, "A13": 0.74, "A14": 0.89,
-    "B01": 0.93, "B02": 0.84, "B03": 0.79, "B04": 0.77, "B05": 0.91,
-    "B06": 0.58, "B07": 0.95, "B08": 0.76, "B09": 0.50, "B10": 0.87,
-    "B11": 0.71, "B12": 0.85, "B13": 0.73, "B14": 0.92,
+    # Section A (3 shortage: A05, A07, A09)
+    "A01": 0.95, "A02": 0.90, "A03": 0.96, "A04": 0.85, "A05": 0.72,
+    "A06": 0.92, "A07": 0.64, "A08": 0.88, "A09": 0.70, "A10": 0.94,
+    # Section B (3 shortage: B06, B09, B10)
+    "B01": 0.91, "B02": 0.83, "B03": 0.79, "B04": 0.78, "B05": 0.89,
+    "B06": 0.58, "B07": 0.92, "B08": 0.77, "B09": 0.52, "B10": 0.71,
+    # Section C (3 shortage: C04, C07, C09)
+    "C01": 0.88, "C02": 0.84, "C03": 0.81, "C04": 0.60, "C05": 0.86,
+    "C06": 0.90, "C07": 0.68, "C08": 0.76, "C09": 0.54, "C10": 0.82,
 }
 
-# Per-subject attendance bias so subjects/sections differ visibly in charts.
+# Per-subject absence multiplier so subjects differ visibly in charts.
 SUBJECT_BIAS = {
-    "CS301": 0.85,  # high attendance
+    "CS301": 0.82,  # strongest attendance
     "CS302": 1.05,
-    "CS303": 1.00,
-    "CS304": 1.20,  # lower attendance
+    "CS303": 0.96,
+    "CS304": 1.24,  # lowest attendance
     "CS305": 1.00,
+}
+
+# Per-section, per-subject slight absence offset so A, B, and C separate
+# clearly in the grouped bar chart.
+SECTION_SUBJECT_BIAS = {
+    "A": {"CS301": 0.72, "CS302": 0.85, "CS303": 0.78, "CS304": 0.90, "CS305": 0.80},
+    "B": {"CS301": 0.95, "CS302": 1.15, "CS303": 1.05, "CS304": 1.32, "CS305": 1.08},
+    "C": {"CS301": 1.12, "CS302": 0.92, "CS303": 1.20, "CS304": 1.10, "CS305": 1.26},
 }
 
 # One weekday per subject, anchored to a fixed recent date so results are
@@ -110,10 +126,15 @@ def _class_dates(subject_code: str, count: int) -> list[str]:
 
 def _write_students(path: Path) -> None:
     with open(path, "w", encoding=CSV_ENCODING, newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=["roll_no", "name", "section"])
+        writer = csv.DictWriter(f, fieldnames=["roll_no", "name", "section", "email"])
         writer.writeheader()
         for roll, name, section in STUDENTS:
-            writer.writerow({"roll_no": roll, "name": name, "section": section})
+            writer.writerow({
+                "roll_no": roll,
+                "name": name,
+                "section": section,
+                "email": "",
+            })
 
 
 def _write_subjects(path: Path) -> None:
@@ -129,15 +150,19 @@ def _write_attendance(path: Path, rng: random.Random) -> None:
     dates_by_subject = {
         code: _class_dates(code, SESSIONS_PER_SUBJECT) for code in subject_codes
     }
-    bias_sum = sum(SUBJECT_BIAS.values())
 
     rows: list[dict] = []
     for roll, _name, section in STUDENTS:
         total_absences = round((1 - TARGET_RATE[roll]) *
                                SESSIONS_PER_SUBJECT * len(subject_codes))
-        for code in subject_codes:
-            subject_absences = round(
-                total_absences * SUBJECT_BIAS[code] / bias_sum)
+        sec_bias = SECTION_SUBJECT_BIAS.get(section, {})
+        weights = [
+            SUBJECT_BIAS[code] * sec_bias.get(code, 1.0)
+            for code in subject_codes
+        ]
+        weight_sum = sum(weights)
+        for code, weight in zip(subject_codes, weights):
+            subject_absences = round(total_absences * weight / weight_sum)
             subject_absences = max(0, min(subject_absences,
                                           SESSIONS_PER_SUBJECT))
             session_dates = list(dates_by_subject[code])

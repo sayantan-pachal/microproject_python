@@ -279,7 +279,7 @@ class CLI:
         print("\n--- Mark Attendance ---")
         date_str = _prompt("Date (YYYY-MM-DD)")
         subject_code = _prompt("Subject code").upper()
-        section = _prompt("Section (A/B)").upper()
+        section = _prompt("Section (e.g. A/B/C)").upper()
         raw = _prompt("Absentee roll numbers (comma/space separated, "
                       "blank = all present)")
         absentees = [t for t in raw.replace(",", " ").split() if t]
