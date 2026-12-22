@@ -141,6 +141,29 @@ Using `fractions.Fraction` with threshold $r = \frac{75}{100} = \frac{3}{4}$ (ze
 
 ---
 
+## 🖥️ Few Screenshots
+
+### Screenshots of CLI
+
+<p align="center">
+  <img src="archive/cli1.png" alt="cli1" width="48%">
+  <img src="archive/cli2.png" alt="cli2" width="48%">
+</p>
+
+### Screenshots of Web
+
+<p align="center">
+  <img src="archive/web_dashboard.png" alt="web_dashboard" width="48%">
+  <img src="archive/web_analytics.png" alt="web_analytics" width="48%">
+</p>
+
+<p align="center">
+  <img src="archive/web_attendance.png" alt="web_attendance" width="48%">
+  <img src="archive/web_manage.png" alt="web_manage" width="48%">
+</p>
+
+---
+
 ## ⚙️ Core System Capabilities
 
 ### 1. Absentee-Only Attendance Marking
@@ -175,29 +198,6 @@ Built strictly with `Figure` + `FigureCanvasAgg` (never `pyplot`) using the dark
 
 - On-demand shortage reports include overall %, classes needed, and per-subject breakdowns.
 - Download directly from the web dashboard header (`Export Report`) or save to `exports/` via CLI Option `6`.
-
----
-
-## 🖥️ Few Screenshots
-
-### Screenshots of CLI
-
-<p align="center">
-  <img src="archive/cli1.png" alt="cli1" width="48%">
-  <img src="archive/cli2.png" alt="cli2" width="48%">
-</p>
-
-### Screenshots of Web
-
-<p align="center">
-  <img src="archive/web_dashboard.png" alt="web_dashboard" width="48%">
-  <img src="archive/web_analytics.png" alt="web_analytics" width="48%">
-</p>
-
-<p align="center">
-  <img src="archive/web_attendance.png" alt="web_attendance" width="48%">
-  <img src="archive/web_manage.png" alt="web_manage" width="48%">
-</p>
 
 ---
 
