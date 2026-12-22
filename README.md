@@ -141,7 +141,7 @@ Using `fractions.Fraction` with threshold $r = \frac{75}{100} = \frac{3}{4}$ (ze
 
 ---
 
-## 🖥️ Few Screenshots
+## 🖥️ Screenshots
 
 ### Screenshots of CLI
 
