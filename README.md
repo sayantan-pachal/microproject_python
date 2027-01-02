@@ -340,20 +340,12 @@ python -W default -m unittest discover -s tests -v
 
 The `unittest` suite covers exact fraction recovery math, `T = 0` handling, absentee-only marking and validation/conflict rules, atomic UTF-8 CSV round-trips, CRUD + cascade deletion, external-write auto-sync, 3-section (`A`/`B`/`C`) seed integrity and grouped chart PNG rendering, CLI shortage output, report exporters, and Flask page/API routes.
 
----
-
-<div align="center">
-  <p>
-    <sub><b>AttendanceAlert</b> — Group 2 Python Mini Project. Built with Python, Flask, and Matplotlib.</sub><br />
-    <sub>Created &amp; Documented by <b>Project Contributors</b></sub>
-  </p>
-</div>
 
 ## 👥 Contributors
 
 This project was developed collaboratively by the following team members:
 
-<table>
+<table align="center">
   <tr>
     <td align="center" width="25%">
       <a href="https://github.com/sayantan-pachal">
@@ -393,3 +385,12 @@ This project was developed collaboratively by the following team members:
     </td>
   </tr>
 </table>
+
+---
+
+<div align="center">
+  <p>
+    <sub><b>AttendanceAlert</b> — Group 2 Python Mini Project. Built with Python, Flask, and Matplotlib.</sub><br />
+    <sub>Created &amp; Documented by <b>Sayantan Pachal</b></sub>
+  </p>
+</div>
