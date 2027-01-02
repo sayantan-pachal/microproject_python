@@ -26,8 +26,7 @@
 <div align="center">
 
 > **Python Mini Project | Group 2: Student Attendance and Shortage Alert**  
-> **100% Local & Offline:** Zero CDN dependencies, zero database server, zero build step  
-> **Created &amp; Documented by:** **Project Contributors**
+> **100% Local & Offline:** Zero CDN dependencies, zero database server, zero build step 
 
 </div>
 <br>
